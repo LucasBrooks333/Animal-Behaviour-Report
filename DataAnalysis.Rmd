@@ -114,7 +114,7 @@ non parametric!
 this is for when transforming the data didnt work earlier
 since its non-parametric we dont have to test any assumptions since there isnt any
 the non parametric equivalent is the Kruskal-Wallis test
-```{r kruskal wallace}
+```{r kruskal-wallis}
 kruskal.test(Time ~ as.factor(Exposure_Level), data = pills)
 ```
 
@@ -128,6 +128,8 @@ kruskalmc(Time ~ as.factor(Exposure_Level), data = pills)
 boxplot of pills data across exposure levels
 NOTE be sure to change this to pills2 if we need to transform the data
 ```{r boxplot across levels}
+pills$Exposure_Level <- factor(pills$Exposure_Level,
+                              levels = c("None", "Low", "High"))
 png("BoxPlotLevels.png", width = 600, height = 400)
 boxplot(Time ~ Exposure_Level, 
         data = pills, 
@@ -206,3 +208,10 @@ sd(third$Time)
 sd(fourth$Time)
 sd(fifth$Time)
 ```
+
+```{r DNF count per exposure level}
+none <- filter(pills, Exposure_Level == 'None')
+low <- filter(pills, Exposure_Level == 'Low')
+high <- filter(pills, Exposure_Level == 'High')
+```
+
