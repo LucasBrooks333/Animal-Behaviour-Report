@@ -163,6 +163,7 @@ box()
 
 barplot of means across exposure counts
 ```{r barplot across exposure count with sd}
+png("BarPlotCounts.png", width = 600, height = 400)
 desc <- describeBy(total$Time, total$Exposure_Count)
 means <- c(216.4, 143.3, 163.3, 151.0, 140.0)
 standard <- c(90.62, 109.95, 109.93, 118.09, 113.29)
