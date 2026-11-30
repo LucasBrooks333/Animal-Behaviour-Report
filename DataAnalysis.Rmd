@@ -246,3 +246,53 @@ kruskal.test(Time ~ as.factor(Exposure_Count), data = total)
 ```{r kruskal wallace post hoc}
 kruskalmc(Time ~ as.factor(Exposure_Count), data = total)
 ```
+
+
+
+
+making new column that has the path number
+```{r}
+total$Path_Count <- sapply(strsplit(total$Path, ","), length)
+```
+
+```{r scatter plot which is dumb}
+#png("ScatterPlotExposures.png", width = 600, height = 400)
+plot(total$Path_Count, total$Time, 
+     ylab = "Maze Completion Time (s)", 
+     xlab = "Number of Zones Entered", 
+     las = 1)
+```
+
+```{r}
+total_clean <- total[!is.na(total$Path), ]
+boxplot(Time ~ Path_Count, 
+        data = total_clean, 
+        ylab = "Maze Completion Time (s)", 
+        xlab = "Number of Zones Entered", 
+        las = 1)
+box()
+```
+```{r}
+total_clean <- total[!is.na(total$Path), ]
+barplot(tapply(total_clean$Time, total_clean$Path_Count, mean),
+        xlab = "Number of Zones Entered",
+        ylab = "Mean Maze Completion Time (s)")
+box()
+```
+```{r make the anova model}
+time.fit <- aov(Time ~ as.factor(Path_Count), data = total_clean)
+time.res <- resid(time.fit)
+hist(time.res)
+```
+```{r normality test}
+shapiro.test(time.res)
+```
+```{r homogeneity test}
+bartlett.test(Time ~ Path_Count, total_clean)
+```
+```{r kruskal-wallis}
+kruskal.test(Time ~ as.factor(Path_Count), data = total_clean)
+```
+```{r kruskal wallace post hoc}
+kruskalmc(Time ~ as.factor(Path_Count), data = total_clean)
+```
