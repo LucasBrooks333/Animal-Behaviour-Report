@@ -120,6 +120,8 @@ kruskal.test(Time ~ as.factor(Exposure_Level), data = pills)
 
 now for the non-parametric post-hoc equivalent
 ```{r kruskal wallace post hoc}
+pills$Exposure_Level <- factor(pills$Exposure_Level,
+                              levels = c("None", "Low", "High"))
 kruskalmc(Time ~ as.factor(Exposure_Level), data = pills)
 ```
 
@@ -215,3 +217,32 @@ low <- filter(pills, Exposure_Level == 'Low')
 high <- filter(pills, Exposure_Level == 'High')
 ```
 
+#----investigating exposure count as a factor instead of level in the total dataset----
+
+```{r make the anova model}
+time.fit <- aov(Time ~ as.factor(Exposure_Level), data = pills)
+time.res <- resid(time.fit)
+hist(time.res)
+```
+
+shaprio-wilks test for the normal distribution
+p>0.05 normal
+p<0.05 not normal
+```{r normality test}
+shapiro.test(time.res)
+```
+
+testing for the homogeneity of variance with Bartlett test
+p>0.05 homogeneous
+p<0.05 not homogeneous
+
+```{r homogeneity test}
+bartlett.test(Time ~ Exposure_Level, pills)
+```
+
+```{r kruskal-wallis}
+kruskal.test(Time ~ as.factor(Exposure_Count), data = total)
+```
+```{r kruskal wallace post hoc}
+kruskalmc(Time ~ as.factor(Exposure_Count), data = total)
+```
